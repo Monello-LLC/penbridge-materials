@@ -258,6 +258,7 @@
       // AIのファイルから、ひな形にある要素と文、表紙の絵の名前と位置だけを残す
       function clean(doc) {
         const body = doc.body
+        body.querySelectorAll(".cover__painting--wide").forEach((el) => el.classList.add("cover__painting"))
         const styles = new Map([...body.querySelectorAll(".cover__painting")].map((el) => [el, { image: el.style.backgroundImage, position: el.style.backgroundPosition }]))
         // 金の枠はひな形のものに差し替えるので、属性を消して見分けられなくなる前に取り除く
         body.querySelectorAll(".frame").forEach((el) => el.remove())
@@ -503,7 +504,7 @@
             const el = workPaintings[i]
             const { width, height } = el.getBoundingClientRect()
             el.style.backgroundImage = `url("${await fitImage(sources[i], width, height)}")`
-            el.style.backgroundPosition = p.position
+            el.style.backgroundPosition = el.classList.contains("cover__painting--wide") ? "50% 50%" : p.position
           }
 
           const bad = check(work)

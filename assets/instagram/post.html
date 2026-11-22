@@ -6,7 +6,7 @@
     <style>
       /*
        * PenBridgeのInstagram投稿（記事を5枚前後で紹介するカルーセル）のひな形。
-       * 1枚は 1080×1350px。表紙はアーチ形に切り抜いた絵、中面は紺の地に白い面、最後は記事への案内。
+       * 1枚は 1080×1350px。表紙はアーチ形に切り抜いた絵（文字入りや図解の横長画像は横長枠）、中面は紺の地に白い面、最後は記事への案内。
        * 色・書体・大きさはこのCSSが正本。投稿ごとに変えない。
        */
       @import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Shippori+Mincho:wght@500;600&family=LINE+Seed+JP:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap");
@@ -67,7 +67,19 @@
         border-radius: 290px 290px 0 0;
         background-size: cover;
         background-position: 50% 50%;
+        background-repeat: no-repeat;
         box-shadow: 0 0 0 10px var(--navy), 0 0 0 11.5px var(--gold);
+      }
+      /* 文字入りや図解の横長画像を切らずに全部見せる枠（16:9） */
+      .cover__painting--wide {
+        width: 860px;
+        height: 484px;
+        margin-top: 210px;
+        border-radius: 0;
+        background-size: contain;
+        background-position: 50% 50%;
+        background-repeat: no-repeat;
+        background-color: var(--navy);
       }
       .cover__kicker {
         position: relative;
@@ -80,6 +92,7 @@
         text-indent: 0.24em;
         white-space: nowrap;
       }
+      .cover__painting--wide + .cover__kicker { margin-top: 64px; }
       .cover h1, .guide h1 {
         position: relative;
         margin-top: 12px;
@@ -94,6 +107,7 @@
       /* 生成りの表紙 */
       .cover--cream { background: var(--cream); color: var(--night); }
       .cover--cream .cover__painting { box-shadow: 0 0 0 10px var(--cream), 0 0 0 11.5px var(--gold); }
+      .cover--cream .cover__painting--wide { background-color: var(--cream); }
       .cover--cream .cover__kicker { color: var(--gold-deep); }
 
       /* ---- 中面: 紺の地に白い面 ---- */
@@ -171,7 +185,7 @@
     </style>
   </head>
   <body>
-    <!-- 1枚目: 表紙。紺か生成りのどちらか1枚だけを残す -->
+    <!-- 1枚目: 表紙。紺か生成りのどちらか1枚だけを残す。文字入りや図解など横長の画像を切らずに全部見せるときは <div class="cover__painting cover__painting--wide" style="background-image: url(sample-cover.webp)"></div> にする -->
     <section class="slide cover">
       <svg class="frame" viewBox="0 0 1080 1350" fill="none"><rect x="44" y="44" width="992" height="1262" stroke-width="1.5" /></svg>
       <div class="cover__painting" style="background-image: url(sample-cover.webp); background-position: 54% 50%"></div>
