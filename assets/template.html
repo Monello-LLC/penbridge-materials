@@ -431,10 +431,11 @@
         content: "";
         position: absolute;
         top: 50%;
-        right: -5.2mm;
+        left: calc(100% + 1px + 3.5mm);
         border: 2.2mm solid transparent;
+        border-right: 0;
         border-left: 3mm solid var(--key);
-        translate: 0 -50%;
+        translate: -50% -50%;
       }
 
       .steps h3 {
